@@ -2,41 +2,56 @@
 
 ## Overview
 
-This project analyzes the relationship between student study habits (study hours and attendance) and their final exam performance. Using historical student data, I built a linear regression model to quantify exactly how much effort translates into grade improvements.
+This project measures how study habits change final exam results. Using data on 6,607 students
+(`StudentPerformanceFactors.csv`, 19 factors such as study hours, attendance, sleep, previous scores, tutoring and
+family background), I built a linear regression model to quantify how much extra effort turns into a better grade.
 
-The goal is to provide actionable insights for students and educators to improve academic outcomes.
+The goal is to give students and educators concrete, data-backed advice.
+
+```mermaid
+flowchart LR
+    A["StudentPerformanceFactors.csv<br/>6,607 students, 20 columns"] --> B["Clean: missing values<br/>filled with the most common value"]
+    B --> C["Explore: score distribution,<br/>study hours vs score"]
+    B --> D["Encode categories<br/>(one-hot)"]
+    D --> E["Linear regression<br/>80% train / 20% test"]
+    E --> F["Impact per factor<br/>and what-if scenarios"]
+```
 
 ## 🔍 Key Findings
 
-Based on the data analysis, the model identified the following quantitative impacts:
+The model explains about 77% of the variation in exam scores on the test set (R² = 0.77). With every other factor
+kept the same:
 
-- **Study Hours:** Each additional hour of study results in an increase of **+0.29 points** to the final score.
-- **Attendance:** Each 1% increase in attendance results in an increase of **+0.20 points** to the final score.
+- **Study Hours:** each additional hour of study adds **+0.29 points** to the final score.
+- **Attendance:** each 1% increase in attendance adds **+0.20 points** to the final score.
 
 ## 📉 Scenario Analysis
 
-I applied the model to real-world scenarios to demonstrate its utility.
+The model then answers "what if this student studied more?":
 
-**Example: The "Struggling Student"**
-
-- **Profile:** A student with 10 hours of study time and 60% attendance.
-- **Prediction:** The model accurately predicts their current score and calculates the specific hours/attendance needed to reach a passing grade.
+| Student | Profile | Predicted score | With more study | Gain |
+|---|---|---|---|---|
+| Struggling | 10 h of study, 60% attendance | 59.41 | 62.34 at 20 h | +2.93 |
+| Average | 16 h of study, 70% attendance | 63.15 | 65.79 at 25 h | +2.64 |
 
 ## 🛠 Technologies Used
 
-- **Python:** Core programming language.
-- **Pandas:** For data manipulation and cleaning.
-- **Scikit-Learn / Statsmodels:** For building the regression model.
-- **Jupyter Notebook:** For interactive analysis and reporting.
+- **Python** and **Jupyter Notebook** for the analysis.
+- **Pandas** and **NumPy** for cleaning and preparing the data.
+- **Seaborn** and **Matplotlib** for the charts.
+- **Scikit-Learn** for the regression model and its evaluation.
 
 ## 🚀 How to Run
 
-1.  Clone this repository.
-2.  Install the required libraries:
-    ```bash
-    pip install pandas matplotlib scikit-learn
-    ```
-3.  Open the notebook:
-    ```bash
-    jupyter notebook analysis.ipynb
-    ```
+1. Clone this repository.
+2. Install the required libraries:
+
+   ```bash
+   pip install pandas numpy matplotlib seaborn scikit-learn notebook
+   ```
+
+3. Open the notebook:
+
+   ```bash
+   jupyter notebook analysis.ipynb
+   ```
